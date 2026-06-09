@@ -1,0 +1,177 @@
+/* Anandam Ranchi - single source of truth for site + concierge */
+
+window.ANANDAM_PROJECT = {
+  name: "Anandam Ranchi",
+  developer: "Level Up Buildcon",
+  tagline: "70 premium 3 and 4 BHK homes at Kathal More, Ranchi",
+  residences: 70,
+  commercialSqFt: 19000,
+  configurations: 8,
+  commercialStatus: "Sold out",
+  rera: "JHARERA/PROJECT/15/2026",
+  rrda: "RRDA/GH/0369/2025",
+  address: "Kathal More to Daladalli Road, near Shahdeo Petrol Pump, opposite Eklavya Banquet parking, Ranchi, Jharkhand 835303",
+  mapCoords: { lat: 23.3821, lng: 85.3262 },
+  phones: ["+91 90318 11992", "+91 90318 11993"],
+  email: "buildconlevelup@gmail.com",
+
+  distances: [
+    { km: "50 m", name: "Petrol Pump" },
+    { km: "750 m", name: "RINCHI Hospital" },
+    { km: "1.5 km", name: "ICFAI University" },
+    { km: "1.7 km", name: "DAV Hehal School" },
+    { km: "5 km", name: "ITI Bus Stand" },
+    { km: "5.9 km", name: "IIM Ranchi" },
+    { km: "6.4 km", name: "Argora Chowk" },
+    { km: "8.8 km", name: "DPS School" },
+    { km: "10 km", name: "Ranchi Railway Station" },
+    { km: "10 km", name: "Vidhan Sabha" },
+    { km: "13 km", name: "Birsa Munda Airport" },
+  ],
+
+  amenitiesSpecial: [
+    "Swimming Pool", "Kids Play Area", "Gymnasium", "Yoga Room", "Community Hall",
+    "Indoor Games Room", "Badminton Court", "Temple", "Open Air Theatre", "Green Landscape",
+  ],
+
+  amenitiesGeneral: [
+    "CCTV Surveillance", "Boom Barrier", "Visitor Parking", "Vastu Compliant",
+    "3-Side Open Homes", "24x7 Security", "EV Charging", "Senior Citizen Area",
+  ],
+
+  sitePlanLegends: [
+    "Main Entrance", "Swimming Pool", "Temple", "Community Hall", "Badminton Court",
+    "Kids Play Area", "Car Parking", "Entrance Lobby", "Commercial Unit", "Green Lawn",
+  ],
+
+  team: [
+    { role: "Architect", name: "Nirmiti - Vikram Khirwal and Ritu Goyal" },
+    { role: "Landscape", name: "Inscape Design Studio - Sujoy Das" },
+    { role: "Structural", name: "SPA Consultants - Sanjiv J. Parekh" },
+    { role: "MEPF", name: "Ampere MEPF - Deval Patel" },
+    { role: "Green", name: "Ensimulated Solutions - Saibal Saha" },
+  ],
+
+  specs: [
+    { title: "Structure", detail: "RCC framed structure with AAC block infill walls, seismic zone compliant." },
+    { title: "Elevator", detail: "2 elevators per block - Kone, Otis, or Johnson equivalent (15 PAX and 8 PAX)." },
+    { title: "Doors", detail: "Flush doors with WPC frames. UPVC sliding balcony doors. Ultra lock on main door." },
+    { title: "Flooring", detail: "Vitrified tiles 600x1200mm in living, bedrooms, kitchen. Anti-skid in toilets." },
+    { title: "Toilets", detail: "Glazed wall tiles. Jaquar sanitary fittings and CP fittings. Geyser and exhaust provision." },
+    { title: "Wall Finish", detail: "External waterproof paint. Internal putty and primer." },
+    { title: "Fire Fighting", detail: "Fire fighting devices per Jharkhand fire safety norms." },
+    { title: "Other Services", detail: "Generator backup, rooftop solar, lightning arrestor, STP, rainwater harvesting, organic waste composter." },
+    { title: "Water Supply", detail: "Underground and overhead tanks. Recycled STP water for flushing." },
+    { title: "Electrical", detail: "Concealed copper wiring. L and T, Polycab, or Havells MCB. Schneider or Phillips switches." },
+    { title: "Windows", detail: "UPVC or aluminum framed windows with 2.5 track." },
+    { title: "Kitchen", detail: "Granite or quartz counter, ceramic wall tiles, SS sink, chimney, geyser, and RO provision." },
+  ],
+
+  units: [
+    {
+      id: 1, bhk: "3 BHK", bhkNum: 3, builtUp: 1387, superBuiltUp: 1803,
+      floors: "Typical 4th, 6th, 8th and 10th floor. Terrace on 5th, 7th, 9th.",
+      plan: "assets/plans/unit-1.jpg", iso: "assets/plans/unit-1-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 16'-0\"" },
+        { name: "Living and Dining", size: "11'-6\" x 26'-3\"" },
+        { name: "Bedroom 2", size: "11'-0\" x 14'-0\"" },
+        { name: "Bedroom 3", size: "11'-0\" x 14'-0\"" },
+        { name: "Kitchen", size: "8'-3\" x 15'-0\"" },
+        { name: "Balcony", size: "12'-0\" x 5'-0\"" },
+      ],
+    },
+    {
+      id: 2, bhk: "3 BHK", bhkNum: 3, builtUp: 1387, superBuiltUp: 1803,
+      floors: "Typical 4th, 6th, 8th and 10th floor. Terrace on 5th, 7th, 9th.",
+      plan: "assets/plans/unit-2.jpg", iso: "assets/plans/unit-2-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 15'-0\"" },
+        { name: "Living Room", size: "16'-8\" x 11'-0\"" },
+        { name: "Dining Room", size: "10'-5\" x 14'-5\"" },
+        { name: "Bedroom 2", size: "11'-0\" x 14'-0\"" },
+        { name: "Bedroom 3", size: "11'-3\" x 13'-0\"" },
+        { name: "Kitchen", size: "8'-0\" x 15'-0\"" },
+      ],
+    },
+    {
+      id: 3, bhk: "3 BHK", bhkNum: 3, builtUp: 1275, superBuiltUp: 1657,
+      floors: "Typical 2nd, 4th, 6th, 8th and 10th floor.",
+      plan: "assets/plans/unit-3.jpg", iso: "assets/plans/unit-3-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 14'-0\"" },
+        { name: "Living and Dining", size: "11'-6\" x 28'-1\"" },
+        { name: "Bedroom 2", size: "11'-0\" x 14'-0\"" },
+        { name: "Bedroom 3", size: "10'-6\" x 13'-6\"" },
+        { name: "Kitchen", size: "8'-3\" x 14'-0\"" },
+        { name: "Balcony", size: "11'-6\" x 5'-0\"" },
+      ],
+    },
+    {
+      id: 4, bhk: "4 BHK", bhkNum: 4, builtUp: 1538, superBuiltUp: 2000,
+      floors: "Typical floor plan with terrace on odd floors (3rd, 5th, 7th, 9th).",
+      plan: "assets/plans/unit-4.jpg", iso: "assets/plans/unit-4-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 15'-0\"" },
+        { name: "Living Room", size: "17'-3\" x 11'-0\"" },
+        { name: "Dining Room", size: "11'-0\" x 15'-0\"" },
+        { name: "Bedroom 2", size: "11'-0\" x 14'-0\"" },
+        { name: "Bedroom 3", size: "10'-6\" x 13'-2\"" },
+        { name: "Bedroom 4", size: "10'-6\" x 13'-0\"" },
+        { name: "Kitchen", size: "14'-3\" x 8'-3\"" },
+      ],
+    },
+    {
+      id: 5, bhk: "3 BHK", bhkNum: 3, builtUp: 1178, superBuiltUp: 1532,
+      floors: "Typical 2nd, 4th, 6th, 8th and 10th floor.",
+      plan: "assets/plans/unit-5.jpg", iso: "assets/plans/unit-5-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 14'-0\"" },
+        { name: "Living and Dining", size: "11'-0\" x 27'-6\"" },
+        { name: "Bedroom 2", size: "10'-0\" x 13'-0\"" },
+        { name: "Bedroom 3", size: "10'-0\" x 13'-0\"" },
+        { name: "Kitchen", size: "8'-0\" x 13'-0\"" },
+        { name: "Balcony", size: "11'-0\" x 4'-6\"" },
+      ],
+    },
+    {
+      id: 6, bhk: "3 BHK", bhkNum: 3, builtUp: 1176, superBuiltUp: 1528,
+      floors: "Typical 2nd, 4th, 6th, 8th and 10th floor.",
+      plan: "assets/plans/unit-6.jpg", iso: "assets/plans/unit-6-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 14'-0\"" },
+        { name: "Living and Dining", size: "11'-0\" x 27'-6\"" },
+        { name: "Bedroom 2", size: "10'-0\" x 13'-0\"" },
+        { name: "Bedroom 3", size: "10'-0\" x 13'-0\"" },
+        { name: "Kitchen", size: "8'-3\" x 13'-0\"" },
+        { name: "Balcony", size: "11'-0\" x 4'-6\"" },
+      ],
+    },
+    {
+      id: 7, bhk: "3 BHK", bhkNum: 3, builtUp: 1275, superBuiltUp: 1657,
+      floors: "Same layout as Home 3.",
+      plan: "assets/plans/unit-3.jpg", iso: "assets/plans/unit-3-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 14'-0\"" },
+        { name: "Living and Dining", size: "11'-6\" x 28'-1\"" },
+        { name: "Bedroom 2", size: "11'-0\" x 14'-0\"" },
+        { name: "Bedroom 3", size: "10'-6\" x 13'-6\"" },
+        { name: "Kitchen", size: "8'-3\" x 14'-0\"" },
+      ],
+    },
+    {
+      id: 8, bhk: "4 BHK", bhkNum: 4, builtUp: 1538, superBuiltUp: 2000,
+      floors: "Same layout as Home 4.",
+      plan: "assets/plans/unit-8.jpg", iso: "assets/plans/unit-8-iso.jpg",
+      rooms: [
+        { name: "Master Bedroom", size: "11'-0\" x 15'-0\"" },
+        { name: "Living Room", size: "17'-3\" x 11'-0\"" },
+        { name: "Dining Room", size: "11'-0\" x 15'-0\"" },
+        { name: "Bedroom 2", size: "11'-0\" x 14'-0\"" },
+        { name: "Bedroom 3", size: "10'-6\" x 13'-2\"" },
+        { name: "Bedroom 4", size: "10'-6\" x 13'-0\"" },
+        { name: "Kitchen", size: "14'-3\" x 8'-3\"" },
+      ],
+    },
+  ],
+};

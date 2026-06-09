@@ -1,0 +1,17 @@
+# Local source assets (large originals — keep on disk, not in git)
+*.tif
+*.tiff
+*.zip
+/key distance.mp4
+/Anandam_Social_Media_video_B.mp4
+/Anandam_Teaser_Aerial.mp4
+/Social Media Exterior.mp4
+/ANANDAM RANCHI E-BROCHURE.pdf
+
+# Video copies over GitHub's 100 MB file limit (site uses hero-aerial-full.mp4 instead)
+website/assets/videos/showcase.mp4
+website/assets/videos/aerial-film.mp4
+
+# OS / editor
+.DS_Store
+.cursor/
