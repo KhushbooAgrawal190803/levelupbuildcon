@@ -574,6 +574,8 @@
 
 
 
+    const backdrop = document.getElementById("conciergeBackdrop");
+
     if (!concierge) return;
 
 
@@ -586,15 +588,29 @@
 
       concierge.classList.toggle("open", open);
 
-      if (open && !greeted) {
+      document.body.classList.toggle("concierge-open", open);
 
-        greeted = true;
+      backdrop?.setAttribute("aria-hidden", open ? "false" : "true");
 
-        setTimeout(showWelcome, 300);
+      if (open) {
+
+        document.body.style.overflow = "hidden";
+
+        if (!greeted) {
+
+          greeted = true;
+
+          setTimeout(showWelcome, 300);
+
+        }
+
+        setTimeout(() => input.focus(), 350);
+
+      } else if (!document.body.classList.contains("menu-open")) {
+
+        document.body.style.overflow = "";
 
       }
-
-      if (open) input.focus();
 
     }
 
@@ -742,7 +758,7 @@
 
       if (["pricing", "visit", "contact", "commercial", "default", "amenities"].includes(topic)) {
 
-        actions.push({ label: "Talk to Sales", type: "link", url: "https://wa.me/919031811992?text=Hi%2C%20I%20would%20like%20to%20speak%20with%20sales%20about%20Anandam%20Ranchi", target: "_blank" });
+        actions.push({ label: "Talk to Sales", type: "link", url: `https://wa.me/${P().whatsapp}?text=${encodeURIComponent(P().whatsappIntro || "Hello, I would like to speak with sales about Anandam Ranchi.")}`, target: "_blank" });
 
       }
 
@@ -804,6 +820,12 @@
 
     close.addEventListener("click", () => setOpen(false));
 
+    backdrop?.addEventListener("click", () => setOpen(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && concierge.classList.contains("open")) setOpen(false);
+    });
+
     form.addEventListener("submit", (e) => {
 
       e.preventDefault();
@@ -819,6 +841,8 @@
 
 
     window.openAnandamChat = () => setOpen(true);
+
+    window.closeAnandamChat = () => setOpen(false);
 
   }
 

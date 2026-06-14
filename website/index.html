@@ -30,6 +30,7 @@
         <a href="#homes" data-section="homes">Homes</a>
         <a href="#location" data-section="location">Location</a>
         <a href="#gallery" data-section="gallery">Gallery</a>
+        <a href="#credentials" data-section="credentials">Credentials</a>
         <a href="#enquire" data-section="enquire">Enquire</a>
       </nav>
       <div class="header-actions">
@@ -42,17 +43,25 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <a href="#hero" class="mobile-menu-brand">
+        <span class="brand-name">Anandam</span>
+        <span class="brand-city">Ranchi</span>
+      </a>
+      <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&times;</button>
+    </div>
     <nav class="mobile-menu-nav">
       <a href="#overview">Overview</a>
       <a href="#lifestyle">Amenities</a>
       <a href="#homes">Homes</a>
       <a href="#location">Location</a>
       <a href="#gallery">Gallery</a>
+      <a href="#credentials">Credentials</a>
       <a href="#enquire">Enquire</a>
     </nav>
     <div class="mobile-menu-footer">
-      <a href="tel:+919031811992" class="mobile-menu-phone">+91 90318 11992</a>
+      <a href="tel:+919031811991" class="mobile-menu-phone">+91 90318 11991</a>
       <a href="assets/Anandam-Ranchi-Brochure.pdf" target="_blank" rel="noopener">Download Brochure</a>
       <button type="button" id="openChatMobile">Ask Concierge</button>
     </div>
@@ -61,7 +70,7 @@
   <!-- HERO -->
   <section class="hero" id="hero">
     <video class="hero-media" id="heroVideo" autoplay muted loop playsinline poster="assets/images/aerial-evening.jpg">
-      <source src="assets/videos/hero-aerial.mp4" type="video/mp4">
+      <source src="assets/videos/hero.mp4" type="video/mp4">
     </video>
     <div class="hero-shade"></div>
     <div class="hero-inner">
@@ -229,6 +238,35 @@
           </div>
         </div>
       </div>
+      <div class="walkthrough-block reveal">
+        <div class="walkthrough-head">
+          <span class="eyebrow">Virtual Tour</span>
+          <h3>Walk through every room.</h3>
+          <p>Full interior films for 3 and 4 BHK layouts — explore space, light, and finishes before your site visit.</p>
+        </div>
+        <div class="walkthrough-grid">
+          <div class="aerial-block" id="walkthrough3Block">
+            <video muted playsinline preload="metadata" poster="assets/images/living-dining.jpg">
+              <source src="assets/videos/walkthrough-3bhk.mp4" type="video/mp4">
+            </video>
+            <div class="aerial-overlay">
+              <span class="eyebrow eyebrow-light">3 BHK</span>
+              <h4 class="walkthrough-title">Interior walkthrough</h4>
+              <button class="btn btn-gold aerial-play" type="button">Play 3 BHK Tour</button>
+            </div>
+          </div>
+          <div class="aerial-block" id="walkthrough4Block">
+            <video muted playsinline preload="metadata" poster="assets/images/master-bedroom.jpg">
+              <source src="assets/videos/walkthrough-4bhk.mp4" type="video/mp4">
+            </video>
+            <div class="aerial-overlay">
+              <span class="eyebrow eyebrow-light">4 BHK</span>
+              <h4 class="walkthrough-title">Interior walkthrough</h4>
+              <button class="btn btn-gold aerial-play" type="button">Play 4 BHK Tour</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="site-plan-block reveal">
         <div class="site-plan-head">
           <h3>Master Site Plan</h3>
@@ -262,14 +300,14 @@
       </div>
       <div class="location-map-row reveal">
         <div class="map-panel">
-          <iframe src="https://maps.google.com/maps?q=23.3821,85.3262&amp;z=16&amp;output=embed" loading="lazy" title="Anandam Ranchi on Google Maps" allowfullscreen></iframe>
-          <a href="https://maps.google.com/?q=23.3821,85.3262+(Anandam+Ranchi+Kathal+More)" class="map-open" target="_blank" rel="noopener">Open in Google Maps</a>
+          <iframe src="https://maps.google.com/maps?q=23.365730,85.242401&amp;z=17&amp;output=embed" loading="lazy" title="Anandam Ranchi on Google Maps" allowfullscreen></iframe>
+          <a href="https://maps.google.com/?q=23.365730,85.242401" class="map-open" target="_blank" rel="noopener">Open in Google Maps</a>
         </div>
         <div class="location-info-block">
           <div class="address-card">
             <span class="address-label">Site Address</span>
-            <h3>Anandam Ranchi</h3>
-            <p>Kathal More to Daladalli Road, near Shahdeo Petrol Pump, opposite Eklavya Banquet parking, Ranchi, Jharkhand 835303</p>
+            <h3>Anandam</h3>
+            <p>Plot No. 1089, Khata No. 74<br>Gutuwa, Kathal More–Daladali Road<br>Near Shahdeo Petrol Pump, Opposite Eklavya Banquet Parking<br>Ranchi, Jharkhand – 835303</p>
           </div>
           <ul class="location-perks">
             <li><strong>Ring road access</strong><span>Smooth connectivity across Ranchi</span></li>
@@ -300,40 +338,68 @@
     </div>
     <div class="aerial-block reveal" id="aerialBlock">
       <video id="aerialVideo" muted playsinline preload="metadata" poster="assets/images/aerial-evening.jpg">
-        <source src="assets/videos/hero-aerial-full.mp4" type="video/mp4">
+        <source src="assets/videos/aerial-end.mp4" type="video/mp4">
       </video>
       <div class="aerial-overlay" id="aerialOverlay">
         <span class="eyebrow eyebrow-light">Aerial Experience</span>
         <h2 class="section-title section-title-light">A landmark for tomorrow.</h2>
-        <button class="btn btn-gold" id="aerialPlay" type="button">Play Aerial Film</button>
+        <button class="btn btn-gold aerial-play" id="aerialPlay" type="button">Play Aerial Film</button>
       </div>
     </div>
   </section>
 
   <!-- QUALITY -->
   <section class="section quality section-dark" id="quality">
-    <div class="container quality-grid">
-      <div class="quality-intro reveal">
+    <div class="container">
+      <div class="section-intro reveal quality-intro-row">
         <span class="eyebrow eyebrow-light">Quality and Trust</span>
-        <h2 class="section-title section-title-light">Built with care. Backed by credentials.</h2>
-        <p class="lead lead-light">Premium specifications, registered approvals, and an experienced project team.</p>
-        <div class="rera-card">
-          <span>RERA Registration</span>
-          <strong>JHARERA/PROJECT/15/2026</strong>
-          <small>RRDA No. RRDA/GH/0369/2025</small>
-        </div>
+        <h2 class="section-title section-title-light">Built with care.</h2>
+        <p class="lead lead-light">Premium specifications and an experienced project team.</p>
       </div>
-      <div class="spec-list reveal" id="specList"></div>
-      <div class="team-panel reveal">
-        <h3>Project Team</h3>
-        <ul class="team-list">
-          <li><span>Architect</span><strong>Nirmiti - Vikram Khirwal and Ritu Goyal</strong></li>
-          <li><span>Landscape</span><strong>Inscape Design Studio - Sujoy Das</strong></li>
-          <li><span>Structural</span><strong>SPA Consultants - Sanjiv J. Parekh</strong></li>
-          <li><span>MEPF</span><strong>Ampere MEPF - Deval Patel</strong></li>
-          <li><span>Green</span><strong>Ensimulated Solutions - Saibal Saha</strong></li>
-        </ul>
-        <p class="team-developer">Developed by <strong>Level Up Buildcon</strong></p>
+      <div class="quality-body reveal">
+        <div class="spec-grid" id="specGrid"></div>
+        <aside class="team-panel">
+          <h3>Project Team</h3>
+          <ul class="team-list">
+            <li><span>Architect</span><strong>Nirmiti - Vikram Khirwal and Ritu Goyal</strong></li>
+            <li><span>Landscape</span><strong>Inscape Design Studio - Sujoy Das</strong></li>
+            <li><span>Structural</span><strong>SPA Consultants - Sanjiv J. Parekh</strong></li>
+            <li><span>MEPF</span><strong>Ampere MEPF - Deval Patel</strong></li>
+            <li><span>Green</span><strong>Ensimulated Solutions - Saibal Saha</strong></li>
+          </ul>
+          <p class="team-developer">Developed by <strong>Level Up Buildcon</strong></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="section credentials" id="credentials">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Credentials</span>
+        <h2 class="section-title">Registered. Certified. Transparent.</h2>
+        <p class="lead">JHARERA/PROJECT/15/2026 · RRDA/GH/0678/2025</p>
+      </div>
+      <div class="credentials-grid reveal">
+        <a class="credential-card" href="assets/documents/form-369d.pdf" target="_blank" rel="noopener">
+          <span class="credential-type">Approval</span>
+          <h3>Ranchi Regional Development Authority (RRDA) — For Approval of Building Permit</h3>
+          <p>Statutory building permit approval from RRDA confirming authorised construction of the project.</p>
+          <span class="credential-action">View document</span>
+        </a>
+        <a class="credential-card" href="assets/documents/form-369l.pdf" target="_blank" rel="noopener">
+          <span class="credential-type">Site Plan</span>
+          <h3>RRDA Approved Site Plan</h3>
+          <p>Authority-approved layout showing building placement, open areas, access roads, and campus zoning.</p>
+          <span class="credential-action">View document</span>
+        </a>
+        <a class="credential-card" href="assets/documents/quality-cert-gem.jpg" target="_blank" rel="noopener">
+          <span class="credential-type">Quality</span>
+          <h3>GEM Sustainability Certificate</h3>
+          <p>Pre-Certified GEM 5 / Platinum under ASSOCHAM — recognising green building and sustainability standards.</p>
+          <span class="credential-action">View certificate</span>
+        </a>
       </div>
     </div>
   </section>
@@ -346,9 +412,9 @@
         <h2 class="section-title">Walk through the home your family could grow in.</h2>
         <p class="lead">This is not just another enquiry - it is the first step toward a place you will wake up in, celebrate in, and build a life in. Share your details and we will arrange a private site visit at your pace, with no pressure and every question answered.</p>
         <div class="enquire-direct">
-          <a href="tel:+919031811992" class="contact-line">
+          <a href="tel:+919031811991" class="contact-line">
             <span>Call</span>
-            <strong>+91 90318 11992</strong>
+            <strong>+91 90318 11991</strong>
           </a>
           <a href="tel:+919031811993" class="contact-line">
             <span>Alt.</span>
@@ -361,7 +427,7 @@
         </div>
       </div>
       <form class="enquire-form reveal" id="enquireForm">
-        <h3>Begin your visit</h3>
+        <h3>Schedule your visit</h3>
         <div class="field">
           <label for="clientName">Full Name</label>
           <input type="text" id="clientName" name="name" required placeholder="Your name">
@@ -369,21 +435,23 @@
         <div class="field-row">
           <div class="field">
             <label for="clientPhone">Phone</label>
-            <input type="tel" id="clientPhone" name="phone" required placeholder="+91">
+            <input type="tel" id="clientPhone" name="phone" required placeholder="+91 90318 11991">
           </div>
           <div class="field">
-            <label for="clientUnit">Interested Home</label>
-            <select id="clientUnit" name="unit">
-              <option value="">Select configuration</option>
+            <label for="clientUnit">Configuration</label>
+            <select id="clientUnit" name="unit" required>
+              <option value="">3 or 4 BHK</option>
+              <option value="3 BHK">3 BHK</option>
+              <option value="4 BHK">4 BHK</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label for="clientMessage">Message</label>
-          <textarea id="clientMessage" name="message" rows="4" placeholder="Preferred visit date, budget range, or questions..."></textarea>
+          <label for="clientMessage">Message <span class="field-optional">(optional)</span></label>
+          <textarea id="clientMessage" name="message" rows="4" placeholder="Preferred visit date, questions about pricing, or anything else we should know..."></textarea>
         </div>
-        <button type="submit" class="btn btn-gold btn-full">Submit Enquiry</button>
-        <p class="form-note">By submitting, you agree to be contacted by Level Up Buildcon regarding Anandam Ranchi.</p>
+        <button type="submit" class="btn btn-gold btn-full">Send via WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with your enquiry ready to send to +91 90318 11991. Tap send and our team will respond shortly.</p>
       </form>
     </div>
   </section>
@@ -406,12 +474,13 @@
       <div class="footer-links">
         <h4>Resources</h4>
         <a href="assets/Anandam-Ranchi-Brochure.pdf" target="_blank" rel="noopener">Brochure</a>
+        <a href="#credentials">Credentials</a>
         <a href="#quality">Specifications</a>
         <a href="#enquire">Enquire</a>
       </div>
       <div class="footer-links">
         <h4>Contact</h4>
-        <a href="tel:+919031811992">+91 90318 11992</a>
+        <a href="tel:+919031811991">+91 90318 11991</a>
         <a href="mailto:buildconlevelup@gmail.com">buildconlevelup@gmail.com</a>
       </div>
     </div>
@@ -423,6 +492,7 @@
 
   <!-- Concierge -->
   <div class="concierge" id="concierge">
+    <div class="concierge-backdrop" id="conciergeBackdrop" aria-hidden="true"></div>
     <div class="concierge-panel" id="conciergePanel">
       <header class="concierge-header">
         <div class="concierge-header-info">
@@ -443,20 +513,16 @@
         </button>
       </form>
     </div>
-    <button class="concierge-launch" id="conciergeLaunch" aria-label="Open concierge">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-      <span>Concierge</span>
-    </button>
   </div>
 
-  <a href="https://wa.me/919031811992?text=Hi%2C%20I%20am%20interested%20in%20Anandam%20Ranchi" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <a href="https://wa.me/919031811991" class="whatsapp-float" id="whatsappFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <div class="mobile-cta" id="mobileCta">
-    <button type="button" id="mobileChatBtn">Concierge</button>
-    <a href="#enquire" class="mobile-cta-primary">Schedule Visit</a>
-  </div>
+  <button class="concierge-launch" id="conciergeLaunch" aria-label="Open concierge">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <span>Concierge</span>
+  </button>
 
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>

@@ -9,10 +9,13 @@ window.ANANDAM_PROJECT = {
   configurations: 8,
   commercialStatus: "Sold out",
   rera: "JHARERA/PROJECT/15/2026",
-  rrda: "RRDA/GH/0369/2025",
-  address: "Kathal More to Daladalli Road, near Shahdeo Petrol Pump, opposite Eklavya Banquet parking, Ranchi, Jharkhand 835303",
-  mapCoords: { lat: 23.3821, lng: 85.3262 },
-  phones: ["+91 90318 11992", "+91 90318 11993"],
+  rrda: "RRDA/GH/0678/2025",
+  address: "Plot No. 1089, Khata No. 74, Gutuwa, Kathal More–Daladali Road, Near Shahdeo Petrol Pump, Opposite Eklavya Banquet Parking, Ranchi, Jharkhand 835303",
+  mapCoords: { lat: 23.365730, lng: 85.242401 },
+  mapUrl: "https://maps.google.com/?q=23.365730,85.242401",
+  phones: ["+91 90318 11991", "+91 90318 11993"],
+  whatsapp: "919031811991",
+  whatsappIntro: "Hello, I visited the Anandam Ranchi website and would like to know more about the project.",
   email: "buildconlevelup@gmail.com",
 
   distances: [

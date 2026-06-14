@@ -7,10 +7,27 @@
 /Anandam_Teaser_Aerial.mp4
 /Social Media Exterior.mp4
 /ANANDAM RANCHI E-BROCHURE.pdf
+/HEROVIDEOFORWEBSITE.mp4
+/aerialviewvideoatend.mp4
+/RRDA_GH_0678_2025.pdf
+/369 D.pdf
+/369 L.pdf
+/quality cert.jpeg
 
-# Video copies over GitHub's 100 MB file limit (site uses hero-aerial-full.mp4 instead)
-website/assets/videos/showcase.mp4
-website/assets/videos/aerial-film.mp4
+# Uncompressed walkthrough masters (use assets/videos/walkthrough-*.mp4 instead)
+website/Anandam_Walkthrough*.mp4
+
+# Pre-compression backups (safe to delete after verifying quality)
+website/assets/videos/*.orig.mp4
+
+# Local ffmpeg binary (scripts/compress-videos.sh downloads on first run)
+.tools/
+
+# Local dev / preview screenshots
+.mobile-*.png
+
+# Compression run log
+scripts/compress.log
 
 # OS / editor
 .DS_Store

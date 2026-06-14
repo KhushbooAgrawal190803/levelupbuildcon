@@ -78,19 +78,32 @@ window.addEventListener("scroll", () => {
 // Mobile menu
 const menuToggle = document.getElementById("menuToggle");
 const mobileMenu = document.getElementById("mobileMenu");
+const mobileMenuClose = document.getElementById("mobileMenuClose");
+
+function setMobileMenuOpen(open) {
+  menuToggle.classList.toggle("open", open);
+  mobileMenu.classList.toggle("open", open);
+  mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+  document.body.classList.toggle("menu-open", open);
+  if (open) {
+    document.body.style.overflow = "hidden";
+  } else if (!document.body.classList.contains("concierge-open")) {
+    document.body.style.overflow = "";
+  }
+}
+
+function closeMobileMenu() {
+  setMobileMenuOpen(false);
+}
 
 menuToggle.addEventListener("click", () => {
-  menuToggle.classList.toggle("open");
-  mobileMenu.classList.toggle("open");
-  document.body.style.overflow = mobileMenu.classList.contains("open") ? "hidden" : "";
+  setMobileMenuOpen(!mobileMenu.classList.contains("open"));
 });
 
+mobileMenuClose?.addEventListener("click", closeMobileMenu);
+
 mobileMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuToggle.classList.remove("open");
-    mobileMenu.classList.remove("open");
-    document.body.style.overflow = "";
-  });
+  link.addEventListener("click", closeMobileMenu);
 });
 
 // Scroll spy
@@ -291,16 +304,51 @@ document.getElementById("sitePlanFrame").addEventListener("click", () => {
   openLightbox("assets/plans/site-plan.jpg", "Master Site Plan");
 });
 
-// Enquire form unit options
-const clientUnit = document.getElementById("clientUnit");
-UNITS.forEach((u) => {
-  const opt = document.createElement("option");
-  opt.value = u.id;
-  opt.textContent = `Home ${u.id} - ${u.bhk} (${u.superBuiltUp} sq.ft.)`;
-  clientUnit.appendChild(opt);
-});
+// Enquire form unit options — 3 / 4 BHK only (set in HTML)
 
-// Amenities editorial
+function buildWhatsAppEnquiry({ name, phone, unit, message }) {
+  let text = `Hello Level Up Buildcon,
+
+My name is ${name}. I am interested in Anandam Ranchi at Kathal More.
+
+Phone: ${phone}
+Configuration: ${unit}`;
+
+  if (message) {
+    text += `
+
+${message}`;
+  }
+
+  text += `
+
+I would like to schedule a site visit at a convenient time.
+
+Thank you!`;
+
+  return text;
+}
+
+// WhatsApp float — intro message from project data
+const whatsappFloat = document.getElementById("whatsappFloat");
+if (whatsappFloat && window.ANANDAM_PROJECT?.whatsappIntro) {
+  const intro = encodeURIComponent(window.ANANDAM_PROJECT.whatsappIntro);
+  whatsappFloat.href = `https://wa.me/${window.ANANDAM_PROJECT.whatsapp}?text=${intro}`;
+}
+
+// Enquire form — sends enquiry via WhatsApp to sales
+document.getElementById("enquireForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value.trim();
+  const phone = form.phone.value.trim();
+  const unit = form.unit.value;
+  const msg = form.message.value.trim();
+  const whatsapp = window.ANANDAM_PROJECT?.whatsapp || "919031811991";
+  const text = encodeURIComponent(buildWhatsAppEnquiry({ name, phone, unit, message: msg }));
+  window.open(`https://wa.me/${whatsapp}?text=${text}`, "_blank");
+  form.innerHTML = `<div class="form-done"><h3>Almost done, ${name.split(" ")[0]}</h3><p>WhatsApp should open with your enquiry ready to send. Tap <strong>Send</strong> and our team at +91 90318 11991 will get back to you shortly.</p></div>`;
+});
 const amenityEditorial = document.getElementById("amenityEditorial");
 amenityEditorial.innerHTML = AMENITIES.map((a, i) => `
   <article class="amenity-row" data-src="${a.image}" data-label="${a.name}">
@@ -377,50 +425,49 @@ document.querySelectorAll("#galleryChips .chip").forEach((chip) => {
 });
 renderGallery();
 
-// Aerial film - click to play the true aerial teaser (not the social montage)
-const aerialBlock = document.getElementById("aerialBlock");
-const aerialVideo = document.getElementById("aerialVideo");
-const aerialOverlay = document.getElementById("aerialOverlay");
+// Film blocks — aerial + home walkthroughs (click to play with sound)
+document.querySelectorAll(".aerial-block").forEach((block) => {
+  const video = block.querySelector("video");
+  const overlay = block.querySelector(".aerial-overlay");
+  const playBtn = block.querySelector(".aerial-play");
+  if (!video || !overlay || !playBtn) return;
 
-document.getElementById("aerialPlay").addEventListener("click", () => {
-  aerialVideo.muted = false;
-  aerialVideo.controls = true;
-  aerialBlock.classList.add("playing");
-  aerialVideo.play().catch(() => {
-    aerialVideo.muted = true;
-    aerialVideo.play();
+  playBtn.addEventListener("click", () => {
+    document.querySelectorAll(".aerial-block.playing video").forEach((other) => {
+      if (other !== video) {
+        other.pause();
+        other.controls = false;
+        other.currentTime = 0;
+        other.closest(".aerial-block")?.classList.remove("playing");
+      }
+    });
+    video.muted = false;
+    video.controls = true;
+    block.classList.add("playing");
+    video.play().catch(() => {
+      video.muted = true;
+      video.play();
+    });
+  });
+
+  video.addEventListener("ended", () => {
+    block.classList.remove("playing");
+    video.controls = false;
+    video.currentTime = 0;
+  });
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) playBtn.click();
   });
 });
 
-aerialVideo.addEventListener("ended", () => {
-  aerialBlock.classList.remove("playing");
-  aerialVideo.controls = false;
-  aerialVideo.currentTime = 0;
-});
-
-aerialOverlay.addEventListener("click", (e) => {
-  if (e.target === aerialOverlay) document.getElementById("aerialPlay").click();
-});
-
-// Specs
-const specList = document.getElementById("specList");
-specList.innerHTML = SPECS.map((spec, i) => `
-  <div class="spec-item ${i === 0 ? "open" : ""}">
-    <button class="spec-trigger" type="button">${spec.title}</button>
-    <div class="spec-body" style="max-height:${i === 0 ? "120px" : "0"}">
-      <div class="spec-body-inner">${spec.content}</div>
-    </div>
-  </div>`).join("");
-
-specList.querySelectorAll(".spec-trigger").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const item = btn.parentElement;
-    const body = item.querySelector(".spec-body");
-    const open = item.classList.contains("open");
-    item.classList.toggle("open", !open);
-    body.style.maxHeight = open ? "0" : body.scrollHeight + "px";
-  });
-});
+// Specs — compact grid (all visible, no accordion)
+const specGrid = document.getElementById("specGrid");
+specGrid.innerHTML = SPECS.map((spec) => `
+  <article class="spec-tile">
+    <strong>${spec.title}</strong>
+    <p>${spec.content}</p>
+  </article>`).join("");
 
 // Lightbox
 const lightbox = document.getElementById("lightbox");
@@ -458,22 +505,11 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") { lbIndex = (lbIndex + 1) % lbImages.length; updateLightbox(); }
 });
 
-// Enquire form
-document.getElementById("enquireForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const form = e.target;
-  const name = form.name.value;
-  const phone = form.phone.value;
-  const unit = form.unit.value;
-  const msg = form.message.value;
-  const text = encodeURIComponent(`Hi, I am ${name} (${phone}). Interested in Anandam Ranchi.${unit ? ` Home: ${unit}.` : ""} ${msg}`);
-  window.open(`https://wa.me/919031811992?text=${text}`, "_blank");
-  form.innerHTML = `<div class="form-done"><h3>Thank you, ${name}</h3><p>Your enquiry has been sent. Our team will reach out shortly.</p></div>`;
-});
-
-function openConcierge() { window.openAnandamChat?.(); }
+function openConcierge() {
+  closeMobileMenu();
+  window.setTimeout(() => window.openAnandamChat?.(), 250);
+}
 
 document.getElementById("openChatMobile")?.addEventListener("click", openConcierge);
-document.getElementById("mobileChatBtn")?.addEventListener("click", openConcierge);
 
 window.ANANDAM_DATA = window.ANANDAM_PROJECT;
