@@ -1,0 +1,5 @@
+# Anandam Ranchi - https://levelupbuildcon.com
+User-agent: *
+Allow: /
+
+Sitemap: https://levelupbuildcon.com/sitemap.xml

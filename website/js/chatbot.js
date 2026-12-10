@@ -660,11 +660,19 @@
 
     function handleAction(action) {
 
-      if (action.type === "link") window.open(action.url, action.target || "_self");
+      if (action.type === "link") {
+        window.anandamTrackLink?.(action.url, "concierge");
+        window.open(action.url, action.target || "_self");
+      }
 
       else if (action.type === "scroll") {
 
-        document.querySelector(action.href)?.scrollIntoView({ behavior: "smooth" });
+        const target = document.querySelector(action.href);
+        if (!target) {
+          window.location.href = "/" + action.href;
+          return;
+        }
+        target.scrollIntoView({ behavior: "smooth" });
 
         if (action.query) setTimeout(() => handleUserMessage(action.query), 500);
 
@@ -752,7 +760,7 @@
 
       if (topic === "brochure") {
 
-        actions.push({ label: "Download Brochure", type: "link", url: "assets/Anandam-Ranchi-Brochure.pdf", target: "_blank" });
+        actions.push({ label: "Download Brochure", type: "link", url: "/assets/Anandam-Ranchi-Brochure.pdf", target: "_blank" });
 
       }
 
