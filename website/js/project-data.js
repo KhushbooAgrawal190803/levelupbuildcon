@@ -10,7 +10,7 @@ window.ANANDAM_PROJECT = {
   commercialStatus: "Sold out",
   rera: "JHARERA/PROJECT/15/2026",
   rrda: "RRDA/GH/0678/2025",
-  address: "Plot No. 1089, Khata No. 74, Gutuwa, Nagri, Kathal More–Daladali Road, Near Shahdeo Petrol Pump, Opposite Eklavya Banquet Parking, Ranchi, Jharkhand 834005",
+  address: "Plot No. 1089, Khata No. 74, Gutuwa, Kathal More–Daladali Road, Near Shahdeo Petrol Pump, Opposite Eklavya Banquet Parking, Ranchi, Jharkhand 835303",
   mapCoords: { lat: 23.365730, lng: 85.242401 },
   mapUrl: "https://maps.google.com/?q=23.365730,85.242401",
   phones: ["+91 90318 11991", "+91 90318 11993"],

@@ -345,7 +345,7 @@ Ordered by expected impact (estimate):
 
 1. **Turn on "Enforce HTTPS"** in GitHub Pages (one click; see section 12).
 2. **Google Business Profile**, if eligible (see section 10). This is likely the single biggest driver of local "near me" and map-pack visibility.
-3. **Keep the name, address and phone identical everywhere.** The site now uses the RERA address (PIN 834005). Update the brochure (it still says 835303 and phone 9031811992) and use the same details on Google Business Profile and the portals.
+3. **Keep the name, address and phone identical everywhere.** The site uses the brochure address (PIN 835303). Use exactly the same details on Google Business Profile and the portals, and update the brochure's phone number (9031811992) to match the site.
 4. **List the project on major portals** (99acres, MagicBricks, Housing.com, Houssed, SquareYards) with the RERA number and a link to the site. These rank for the broad searches and pass referral traffic and citations.
 5. **Add a "starting from" price and RERA carpet area** per layout to the 3 and 4 BHK pages, if you are willing. "Price" searches were observed for both BHK types, and pages without prices tend to underperform for them.
 6. **Construction progress page** (`/construction-updates/`) with dated, real site photos each month. It keeps the site fresh, builds trust, and is a reason for portals and local media to link.
@@ -426,7 +426,7 @@ Do **not** submit `404.html` (it is `noindex`), the PDFs or image files. The PDF
 - [ ] Deploy these changes (push to `main`). **Enforce HTTPS** in GitHub Pages.
 - [ ] Verify Search Console, submit the sitemap and request indexing for the 5 URLs.
 - [ ] Add the GA4 ID and mark the 4 key events.
-- [ ] Get the brochure's address (PIN 835303) and phone (9031811992) corrected to match the site: PIN 834005, +91 90318 11991.
+- [ ] Get the brochure's phone (9031811992) corrected to match the site's main number, +91 90318 11991.
 - [ ] **Google Business Profile**, if eligible. Google requires in-person contact at the address during stated hours, so this works if there is a staffed site or sales office with signage.
   - **Category:** "Real estate developer" or "Housing development"
   - **Name:** exactly as on signage (for example "Anandam by Level Up Buildcon"). Don't add keywords to the name.
@@ -477,7 +477,10 @@ Takes about 20 minutes, every Monday:
 
 ### Blocking or high priority
 
-1. ~~Correct address and PIN.~~ **Resolved:** you chose the RERA-registered address, *Plot No. 1089, Khata No. 74, Gutuwa, Nagri, Kathal More–Daladali Road, Ranchi, Jharkhand – 834005*. It is now used on every page, in the structured data and in `project-data.js`. The phone numbers on the site (+91 90318 11991 main, +91 90318 11993 alt.) are confirmed correct. **Still to do:** the brochure (page 36) shows PIN 835303 and phone 9031811992, and the GEM certificate says Plot 1098. Ask your designer to fix the brochure, and use the RERA address on Google Business Profile and all portal listings.
+1. ~~Correct address and PIN.~~ **Resolved.** You chose this address as the official one: *Plot No. 1089, Khata No. 74, Gutuwa, Kathal More–Daladali Road, Near Shahdeo Petrol Pump, Opposite Eklavya Banquet Parking, Ranchi, Jharkhand – 835303*. It matches the brochure and is now used on every page, in the structured data and in `project-data.js`. Phone numbers on the site (+91 90318 11991 main, +91 90318 11993 alt.) are confirmed correct.
+   - Use this exact address on Google Business Profile and every portal listing.
+   - Note that the RERA record (per a third-party mirror) and the GEM certificate show PIN 834005, and the GEM certificate shows Plot 1098. Worth knowing if a portal or Google asks you to match RERA details.
+   - The brochure's phone (9031811992) still differs from the site.
 2. **Enforce HTTPS:** GitHub → repo **Settings → Pages → Enforce HTTPS** (tick the box). Only the repo owner can do this.
 3. **Search Console access:** either add the DNS TXT record yourself, or send me the HTML meta verification tag.
 4. **GA4 Measurement ID** (`G-…`), or paste it into `website/js/analytics.js` yourself.
