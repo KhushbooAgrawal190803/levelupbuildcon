@@ -12,7 +12,7 @@
  *   click_directions    Google Maps links     (params: link_location)
  */
 (function () {
-  var GA_MEASUREMENT_ID = ""; // e.g. "G-ABC123XYZ9"
+  var GA_MEASUREMENT_ID = "G-3JHYN6NE9M";
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
